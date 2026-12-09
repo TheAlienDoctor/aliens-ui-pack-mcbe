@@ -1,5 +1,5 @@
 {
-"namespace": "crafting",
+  "namespace": "crafting",
 
   "player_armor_panel": {
     "type": "panel",
@@ -44,6 +44,15 @@
                     }
                   }
                 ]
+              }
+            },
+            {
+              "hide_armor_control@crafting.hide_armor_control": {
+                "anchor_from": "bottom_left",
+                "anchor_to": "bottom_left",
+                "offset": [ 2, -1 ],
+                "$focus_override_left": "armor_item_feet",
+                "$focus_override_right": "offhand_items0"
               }
             }
           ]
@@ -120,8 +129,8 @@
                 "$focus_id_binding_type": "none",
                 "$focus_id": "armor_item_feet",
 
-                "$focus_override_right_binding_type": "none",
-                "$focus_override_right": "offhand_items0"
+                "$focus_override_right_binding_type": "global",
+                "$focus_override_right_binding_condition": "visible"
               }
             }
           ]
@@ -145,8 +154,8 @@
                 "$cell_overlay_ref": "crafting.armor_overlay_shield",
                 "$button_ref": "crafting.no_coalesce_container_slot_button",
 
-                "$focus_override_left_binding_type": "none",
-                "$focus_override_left": "armor_item_feet"
+                "$focus_override_left_binding_type": "global",
+                "$focus_override_left_binding_condition": "visible"
               }
             }
           ]
@@ -155,7 +164,7 @@
     ]
   },
 
-    "toolbar_panel@common.crafting_root_input_panel": {
+  "toolbar_panel@common.crafting_root_input_panel": {
     "size": [ "100%c", 20 ],
 
     "controls": [
@@ -172,6 +181,7 @@
                 "type": "stack_panel",
                 "orientation": "horizontal",
                 "ttsSectionContainer": true,
+                "ttsIgnoreChildrenEnumeration": true,
                 "size": [ "default", "100% - 8px" ],
                 "offset": [ 0, 3 ],
                 "anchor_from": "top_middle",
@@ -217,11 +227,7 @@
                         }
                       ],
                       "controls": [
-                        {
-                          "creative_layout_toggle@common.creative_layout_toggle": {
-                            "$focus_override_left": "search_tab"
-                          }
-                        }
+                        { "creative_layout_toggle@crafting.creative_layout_toggle": {} }
                       ]
                     }
                   },
@@ -243,11 +249,7 @@
                       "type": "panel",
                       "size": [ 25, "100%" ],
                       "controls": [
-                        {
-                          "recipe_book_layout_toggle@common.recipe_book_layout_toggle": {
-                            "$focus_override_left": "search_tab"
-                          }
-                        }
+                        { "recipe_book_layout_toggle@crafting.recipe_book_layout_toggle": {} }
                       ]
                     }
                   },
@@ -262,7 +264,7 @@
                       "type": "panel",
                       "size": [ "100%c", "100%" ],
                       "controls": [
-                        { "survival_layout_toggle@common.survival_layout_toggle": {} }
+                        { "survival_layout_toggle@crafting.survival_layout_toggle": {} }
                       ]
                     }
                   },
@@ -277,10 +279,12 @@
                   //    "type": "panel",
                   //    "size": [ "100%c", "100%" ],
                   //    "controls": [
-                  //      { "help_button@common.help_button": {
+                  //      {
+                  //        "help_button@common.help_button": {
                   //          "layer": 5,
                   //          "$focus_id": "help_button",
-                  //          "$focus_override_up": "FOCUS_OVERRIDE_STOP"
+                  //          "$focus_override_up": "FOCUS_OVERRIDE_STOP",
+                  //          "$button_tts_header": "accessibility.tts.button.howtoplay"
                   //        }
                   //      }
                   //    ]
@@ -344,3 +348,5 @@
     ]
   }
 }
+
+// #endregion
