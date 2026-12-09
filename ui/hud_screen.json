@@ -8,29 +8,29 @@
     "size": [
       0, //Setting the size to 0 will mean the paper doll doesn't exist - Alien
       0
-    ],
-    "controls": [
-      {
-        "hud_player": {
-          "type": "custom",
-          "renderer": "hud_player_renderer",
-          "layer": 1,
-          "animation_reset_name": "screen_animation_reset",
-          "anims": [
-            "@common.screen_exit_size_animation_push",
-            "@common.screen_exit_size_animation_pop",
-            "@common.screen_entrance_size_animation_push",
-            "@common.screen_entrance_size_animation_pop"
-          ],
-          "bindings": [
-            {
-              "binding_name": "#paper_doll_visible",
-              "binding_name_override": "#visible"
-            }
-          ]
-        }
-      }
     ]
+    //"controls": [
+    //  {
+    //    "hud_player": {
+    //      "renderer": "hud_player_renderer",
+    //      "layer": 1,
+    //      "animation_reset_name": "screen_animation_reset",
+    //      "anims": [
+    //        "@common.screen_exit_size_animation_push",
+    //        "@common.screen_exit_size_animation_pop",
+    //        "@common.screen_entrance_size_animation_push",
+    //        "@common.screen_entrance_size_animation_pop"
+    //      ],
+    //      "bindings": [
+    //        {
+    //          "binding_name": "#paper_doll_visible",
+    //          "binding_name_override": "#visible"
+    //        }
+    //      ]
+    //    }
+    //  }
+    //]
+    // Remove paper doll fully to stop errors - Alien
   },
   // Displays player's position in the form "Position: 0, 0, 0", as well as "Agent Pos: 0, 0, 0" if an owned agent is present
   "player_position": {
@@ -40,7 +40,7 @@
       "100%c + 2px"
     ],
     "texture": "textures/ui/Black",
-    "alpha": 0.0, //Remove background - Alien
+    "alpha": 0.7,
     "controls": [
       {
         "player_position_text": {
@@ -68,6 +68,10 @@
         "binding_name_override": "#visible",
         "binding_condition": "always",
         "binding_type": "global"
+      },
+      {
+        "binding_name": "#hud_text_background_alpha",
+        "binding_name_override": "#alpha"
       }
     ]
   },
@@ -79,7 +83,7 @@
       "100%c + 2px"
     ],
     "texture": "textures/ui/Black",
-    "alpha": 0.0, //Remove background - Alien
+    "alpha": 0.7,
     "controls": [
       {
         "number_of_days_played_text": {
@@ -107,16 +111,12 @@
         "binding_name_override": "#visible",
         "binding_condition": "always",
         "binding_type": "global"
+      },
+      {
+        "binding_name": "#hud_text_background_alpha",
+        "binding_name_override": "#alpha"
       }
     ]
-  },
-  "anim_chat_bg_alpha": {
-    "anim_type": "alpha",
-    "easing": "in_quart",
-    "destroy_at_end": "chat_grid_item",
-    "duration": 1,
-    "from": 0.0, //Removes background from chat fade out animation - Alien
-    "to": 0
   },
   "chat_grid_item": {
     "type": "panel",
@@ -190,6 +190,7 @@
     "$show_interact_padding|default": false,
     "$show_survival_padding|default": false,
     "$show_text_background|default": false,
+    "$localize|default": true,
     "$text_color|default": "$tool_tip_text",
     "$text_binding|default": "#item_text",
     "anchor_from": "bottom_middle",
@@ -213,19 +214,18 @@
                   "100%cm"
                 ],
                 "controls": [
-                  //{
-                  //  "item_text_background": {
-                  //    "ignored": "(not $show_text_background)",
-                  //    "type": "image",
-                  //    "size": [
-                  //      "100%sm + 12px",
-                  //      "100%sm + 5px"
-                  //    ],
-                  //    "texture": "textures/ui/hud_tip_text_background",
-                  //    "alpha": "@hud.anim_item_name_background_alpha_in"
-                  //  }
-                  //},
-                  // Hide item text background - Alien
+                  {
+                    "item_text_background": {
+                      "ignored": "(not $show_text_background)",
+                      "type": "image",
+                      "size": [
+                        "100%sm + 12px",
+                        "100%sm + 5px"
+                      ],
+                      "texture": "textures/ui/hud_tip_text_background",
+                      "alpha": "@hud.anim_item_name_background_alpha_in"
+                    }
+                  },
                   {
                     "item_text_label": {
                       "type": "label",
@@ -237,6 +237,7 @@
                       "layer": 31,
                       "color": "$text_color",
                       "text": "#text",
+                      "localize": "$localize",
                       "alpha": "@hud.anim_item_name_text_alpha_in",
                       "shadow": true,
                       // Disable profanity filter for this control so that
@@ -675,8 +676,16 @@
                 ],
                 "bindings": [
                   {
-                    "binding_name": "#paper_doll_visible",
-                    "binding_name_override": "#visible"
+                    "binding_name": "#paper_doll_visible"
+                  },
+                  {
+                    "binding_name": "#editor_chat_layout_active",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#paper_doll_visible and not #editor_chat_layout_active)",
+                    "target_property_name": "#visible"
                   }
                 ]
               }
@@ -691,8 +700,16 @@
                 "bindings": [
                   {
                     "binding_name": "#hud_visible_not_centered",
-                    "binding_name_override": "#visible",
                     "binding_type": "global"
+                  },
+                  {
+                    "binding_name": "#editor_chat_layout_active",
+                    "binding_condition": "always"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#hud_visible_not_centered and not #editor_chat_layout_active)",
+                    "target_property_name": "#visible"
                   }
                 ]
               }
@@ -712,7 +729,22 @@
               }
             },
             {
-              "chat_panel@hud.chat_panel": {}
+              "chat_panel@hud.chat_panel": {
+                "bindings": [
+                  {
+                    "binding_name": "#editor_chat_visible",
+                    "binding_name_override": "#visible",
+                    "binding_condition": "always"
+                  }
+                ]
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_name": "#editor_chat_offset",
+              "binding_name_override": "#offset",
+              "binding_condition": "always"
             }
           ]
         }
