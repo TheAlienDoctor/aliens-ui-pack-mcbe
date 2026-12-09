@@ -16,8 +16,12 @@ This pack tweaks the Bedrock Edition UI in mostly minor ways to how Alien likes 
 - No nether particles, and smaller rain particles from my better rain pack
 - Removed background of item name (the one that appears when you select it on your hotbar)
 - Move custom server list above featured server list
-- Added some fun splash screen and loading messages related to me :D
-- Honestly there might be something I missed, I didn't keep a list of features when I made this :facepalm:
+- Removed uneeded padding between the settings tabs
+- Removed uneeded padding between audio sliders
+- Stops chat screen from disabling when you get hurt
+- Removes uneeded padding around setting menus
+- Added some fun splash screen and loading messages related to me 😀
+- Honestly there might be something I missed, I didn’t keep a list of features when I made this 🤦
 ## Download
 You can download this pack from my website: https://TheAlienDoctor.com <br>
 You can also view the changelog, showcase video and any other information there.
