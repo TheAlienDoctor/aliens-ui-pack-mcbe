@@ -9,6 +9,6 @@
         "layer": -10,
         "ignored": "$is_holographic",
         "$screen_background_alpha|default": 0.75,
-        "alpha": 0 //Makes some backgrounds invisible (inventory background, pause screen background)
+        "alpha": 0 //Makes some backgrounds invisible (inventory background)
     }
 }
